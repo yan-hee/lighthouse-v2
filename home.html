@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lighthouse</title>
+
+<!-- Bitcount Single — used for the "You Died" title only. Falls back to
+     a monospace font if it fails to load (e.g. no internet at the time). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<div id="hud">
+  <div class="hud-panel">
+    <div class="hud-label">Control Mode</div>
+    <div class="hud-value" id="modeDisplay">Mouse</div>
+  </div>
+  <div class="hud-panel" id="healthPanel">
+    <div class="hud-label">Lighthouse Health</div>
+    <div class="hud-value" id="healthDisplay">500 / 500</div>
+  </div>
+  <div class="hud-panel">
+    <div class="hud-label">Zombies Killed / Spawned</div>
+    <div class="hud-value" id="killDisplay">0 / 0</div>
+  </div>
+</div>
+
+<div id="controlHint">
+  <kbd>Tab</kbd> switch control mode &nbsp; · &nbsp; <kbd>A</kbd> / <kbd>D</kbd> rotate beam (keyboard mode) &nbsp; · &nbsp; <kbd>Click</kbd> quick shot &nbsp; · &nbsp; <kbd>Hold</kbd> charge cannon
+</div>
+
+<div id="breachPanel" class="hud-panel">
+  <div class="hud-label">Lighthouse Breaches</div>
+  <div class="hud-value" id="breachDisplay">0</div>
+</div>
+
+<div id="deathScreen">
+  <div id="deathGlow"></div>
+  <div id="deathContent">
+    <div id="deathTitle">You Died</div>
+    <button id="restartButton">Restart</button>
+  </div>
+</div>
+
+<!-- Load order matters: config and state first since everything else
+     reads from them, then the gameplay modules, then main.js last to
+     actually start the game once everything else is defined. -->
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/input.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

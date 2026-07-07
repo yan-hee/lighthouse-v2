@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lighthouse</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="gameCanvas"></canvas>
+
+<!-- Top HUD -->
+<div id="hud">
+  <div class="hud-panel">
+    <div class="hud-label">Mode</div>
+    <div class="hud-value" id="modeLabelDisplay">—</div>
+  </div>
+  <div class="hud-panel" id="healthPanel">
+    <div class="hud-label">Lighthouse HP</div>
+    <div class="hud-value" id="healthDisplay">500 / 500</div>
+  </div>
+  <div class="hud-panel">
+    <div class="hud-label">Killed / Spawned</div>
+    <div class="hud-value" id="killDisplay">0 / 0</div>
+  </div>
+  <div class="hud-panel">
+    <div class="hud-label" id="modeInfoLabel">Survived</div>
+    <div class="hud-value" id="modeInfo">0:00</div>
+  </div>
+  <div class="hud-panel">
+    <div class="hud-label">Control</div>
+    <div class="hud-value" id="modeDisplay">Mouse</div>
+  </div>
+  <button class="pause-btn" id="btnPause" title="Pause (P)">⏸</button>
+</div>
+
+<!-- Bottom-left control hint -->
+<div id="controlHint">
+  <kbd>Tab</kbd> control &nbsp;·&nbsp;
+  <kbd>A</kbd>/<kbd>D</kbd> rotate &nbsp;·&nbsp;
+  <kbd>Click</kbd> shoot &nbsp;·&nbsp;
+  <kbd>Hold</kbd> cannon &nbsp;·&nbsp;
+  <kbd>P</kbd> pause
+</div>
+
+<!-- Bottom-right breach counter -->
+<div id="breachPanel" class="hud-panel">
+  <div class="hud-label">Breaches</div>
+  <div class="hud-value" id="breachDisplay">0</div>
+</div>
+
+<!-- Pause overlay -->
+<div id="pauseOverlay" class="overlay">
+  <div class="overlay-content" style="gap:14px">
+    <div style="font-size:28px;font-weight:700;letter-spacing:-0.01em">Paused</div>
+    <div style="color:var(--muted);font-size:13px">Game is frozen.</div>
+    <div class="overlay-btns" style="margin-top:6px">
+      <button class="btn-primary" id="btnResume">Resume</button>
+      <button class="btn-ghost"   id="btnPauseHomeBtn">Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- Death screen -->
+<div id="deathScreen" class="overlay">
+  <div id="deathGlow"></div>
+  <div class="overlay-content">
+    <div id="deathTitle">You Died</div>
+    <div class="death-sub" id="deathSummary"></div>
+    <div class="overlay-btns">
+      <button class="btn-primary" id="btnRestart">Restart</button>
+      <button class="btn-ghost"   id="btnHomeFromDeath">Home</button>
+    </div>
+  </div>
+</div>
+
+<!-- Win screen -->
+<div id="winScreen" class="overlay">
+  <div class="overlay-content">
+    <div id="winTitle">You Won!</div>
+    <div id="winSummary"></div>
+    <div class="overlay-btns">
+      <button class="btn-primary" id="btnRestartFromWin">Play Again</button>
+      <button class="btn-ghost"   id="btnHomeFromWin">Home</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/state.js"></script>
+<script src="js/input.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
